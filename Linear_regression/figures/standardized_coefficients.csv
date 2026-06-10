@@ -1,0 +1,13 @@
+feature,standardized_coef
+pretest,11.804676439077838
+teaching_method_Standard,-2.8790544965100793
+school_level_low,-0.9659496406314831
+lunch_Qualifies for reduced/free lunch,-0.6033009322861638
+school_level_medium_low,-0.5580961075243878
+school_level_medium,-0.5404633221416013
+n_student,-0.4362074049949493
+school_setting_Suburban,0.37571990313926373
+school_level_medium_high,-0.33491438440162846
+gender_Male,-0.09045453252005783
+school_setting_Urban,-0.018243338843455525
+school_type_Public,-0.008496464686898797

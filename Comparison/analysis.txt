@@ -1,0 +1,30 @@
+======================================================================
+Model Analysis (Validation Set) / 模型分析（验证集）
+======================================================================
+
+1. Linear Regression (R2 = 0.9435)
+   Advantages: Simplest, highly interpretable
+   优势: 最简单，可解释性强
+   Disadvantages: Linear only
+   劣势: 只能学习线性关系
+
+2. CatBoost (R2 = 0.9394)
+   Advantages: Native categorical features, automatic handling, prevents overfitting
+   优势: 原生分类特征，自动处理，防止过拟合
+
+3. Neural Network (R2 = 0.9393)
+   Advantages: Non-linear learning
+   优势: 非线性学习
+   Disadvantages: Needs large data
+   劣势: 需要大量数据
+
+4. XGBoost (R2 = 0.9386)
+   Advantages: Optimized gradient boosting, regularization, parallel processing
+   优势: 优化梯度提升，正则化，并行计算
+
+5. Decision Tree (R2 = 0.9117)
+   Advantages: Simple and interpretable
+   优势: 简单可解释
+   Disadvantages: Prone to overfitting
+   劣势: 容易过拟合
+

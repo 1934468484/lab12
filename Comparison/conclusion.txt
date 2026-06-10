@@ -1,0 +1,19 @@
+======================================================================
+Model Performance Conclusion (Validation Set) / 模型性能结论（验证集）
+======================================================================
+
+Best Model / 最佳模型: Linear Regression
+  - R2: 0.9435 (highest / 最高)
+  - MAE: 2.5085 (lowest / 最低)
+  - RMSE: 3.1259
+  - MSE: 9.7710
+
+Worst Model / 最差模型: Decision Tree
+  - R2: 0.9117 (lowest / 最低)
+
+Model Ranking (by R2) / 模型排名（按 R2）:
+  1. Linear Regression: R2 = 0.9435
+  2. CatBoost: R2 = 0.9394
+  3. Neural Network: R2 = 0.9393
+  4. XGBoost: R2 = 0.9386
+  5. Decision Tree: R2 = 0.9117

@@ -1,0 +1,129 @@
+stages:
+  # 数据划分
+  split_data:
+    cmd: python predict.py
+    deps:
+      - test_scores.csv
+      - predict.py
+    outs:
+      - dataSET-learn.csv
+      - dataSET-valid.csv
+      - dataSET-TEST.csv
+
+  # 训练线性回归
+  train_linear:
+    cmd: python Linear_regression/learn_lr.py
+    deps:
+      - dataSET-learn.csv
+      - Linear_regression/learn_lr.py
+    outs:
+      - Linear_regression/model_lr.pkl
+      - Linear_regression/metrics_learn.json
+
+  # 训练决策树
+  train_tree:
+    cmd: python Decision_Tree/learn_dt.py
+    deps:
+      - dataSET-learn.csv
+      - Decision_Tree/learn_dt.py
+    outs:
+      - Decision_Tree/model_dt.pkl
+      - Decision_Tree/metrics_learn.json
+
+  # 训练 CatBoost
+  train_catboost:
+    cmd: python CatBoost/learn_cb.py
+    deps:
+      - dataSET-learn.csv
+      - CatBoost/learn_cb.py
+    outs:
+      - CatBoost/model_cb.cbm
+      - CatBoost/metrics_learn.json
+
+  # 训练 XGBoost
+  train_xgboost:
+    cmd: python XGBoost/learn_xb.py
+    deps:
+      - dataSET-learn.csv
+      - XGBoost/learn_xb.py
+    outs:
+      - XGBoost/model_xgb.pkl
+      - XGBoost/metrics_learn.json
+
+  # 训练神经网络
+  train_neural:
+    cmd: python Neural_Network/learn_net.py
+    deps:
+      - dataSET-learn.csv
+      - Neural_Network/learn_net.py
+    outs:
+      - Neural_Network/model_net.pkl
+      - Neural_Network/metrics_learn.json
+
+  # 验证线性回归（只输出，不重复定义 metrics_valid.json 为 outs）
+  val_linear:
+    cmd: python Linear_regression/valid_lr.py
+    deps:
+      - dataSET-valid.csv
+      - Linear_regression/model_lr.pkl
+      - Linear_regression/valid_lr.py
+    # 注意：metrics_valid.json 作为 metrics 而不是 outs
+    metrics:
+      - Linear_regression/metrics_valid.json
+
+  # 验证决策树
+  val_tree:
+    cmd: python Decision_Tree/valid_dt.py
+    deps:
+      - dataSET-valid.csv
+      - Decision_Tree/model_dt.pkl
+      - Decision_Tree/valid_dt.py
+    metrics:
+      - Decision_Tree/metrics_valid.json
+
+  # 验证 CatBoost
+  val_catboost:
+    cmd: python CatBoost/valid_cb.py
+    deps:
+      - dataSET-valid.csv
+      - CatBoost/model_cb.cbm
+      - CatBoost/valid_cb.py
+    metrics:
+      - CatBoost/metrics_valid.json
+
+  # 验证 XGBoost
+  val_xgboost:
+    cmd: python XGBoost/valid_xb.py
+    deps:
+      - dataSET-valid.csv
+      - XGBoost/model_xgb.pkl
+      - XGBoost/valid_xb.py
+    metrics:
+      - XGBoost/metrics_valid.json
+
+  # 验证神经网络
+  val_neural:
+    cmd: python Neural_Network/valid_net.py
+    deps:
+      - dataSET-valid.csv
+      - Neural_Network/model_net.pkl
+      - Neural_Network/valid_net.py
+    metrics:
+      - Neural_Network/metrics_valid.json
+
+  # 模型对比
+  compare_models:
+    cmd: python comparison/compare_models.py
+    deps:
+      - comparison/compare_models.py
+      - Linear_regression/metrics_valid.json
+      - Decision_Tree/metrics_valid.json
+      - CatBoost/metrics_valid.json
+      - XGBoost/metrics_valid.json
+      - Neural_Network/metrics_valid.json
+    outs:
+      - comparison/metrics_valid_summary.csv
+      - comparison/metrics_test_summary.csv
+      - comparison/figures/
+    metrics:
+      - comparison/final_summary.txt

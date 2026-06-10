@@ -1,0 +1,206 @@
+schema: '2.0'
+stages:
+  split_data:
+    cmd: python predict.py
+    deps:
+    - path: predict.py
+      hash: md5
+      md5: 5e05cbf692928ae15c1d789f32e102b4
+      size: 1592
+    - path: test_scores.csv
+      hash: md5
+      md5: dedbbc2822e89a304dc36cb350198b37
+      size: 171367
+    outs:
+    - path: dataSET-TEST.csv
+      hash: md5
+      md5: e40f89e3fa8bf316824bfa4902143086
+      size: 33242
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    - path: dataSET-valid.csv
+      hash: md5
+      md5: 525e401ef8adb66a733198c327d7d703
+      size: 32961
+  linear_regression:
+    cmd: python Linear_regression/learn_lr.py
+    deps:
+    - path: Linear_regression/learn_lr.py
+      hash: md5
+      md5: 8759de495eb8c2d17f92dce499fd0b05
+      size: 3484
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: Linear_regression/metrics_learn.json
+      hash: md5
+      md5: 973c7e3f6820a35d218448d950357a19
+      size: 120
+    - path: Linear_regression/model_lr.pkl
+      hash: md5
+      md5: 0661d213abdc13413f5974b6a7517514
+      size: 1321
+  decision_tree:
+    cmd: python Decision_Tree/learn_dt.py
+    deps:
+    - path: Decision_Tree/learn_dt.py
+      hash: md5
+      md5: 1b86ec0a694fbf5df7c5f253d30dd5b0
+      size: 4366
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: Decision_Tree/metrics_learn.json
+      hash: md5
+      md5: 44871a55d8aea8267ee48bf7fb9723cc
+      size: 122
+    - path: Decision_Tree/model_dt.pkl
+      hash: md5
+      md5: 4e0b9b4deed32a495fee2abdbba6135b
+      size: 50161
+  catboost:
+    cmd: python CatBoost/learn_cb.py
+    deps:
+    - path: CatBoost/learn_cb.py
+      hash: md5
+      md5: aa22eda2db1b92ed44d41df63698de36
+      size: 3039
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: CatBoost/metrics_learn.json
+      hash: md5
+      md5: 1e546900a4a3121aa632ab898cb58944
+      size: 121
+    - path: CatBoost/model_cb.cbm
+      hash: md5
+      md5: a9addc0ef4e950467e72b8e3c6d18e8a
+      size: 563652
+  xgboost:
+    cmd: python XGBoost/learn_xb.py
+    deps:
+    - path: XGBoost/learn_xb.py
+      hash: md5
+      md5: 73f5a74766d6155863ba87b9e3b5ebc6
+      size: 3191
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: XGBoost/metrics_learn.json
+      hash: md5
+      md5: e2e9f5219f1a0b96b89e7260fb639f94
+      size: 122
+    - path: XGBoost/model_xgb.pkl
+      hash: md5
+      md5: 29a75cf61ddc5c9a451bf9625400b160
+      size: 244540
+  neural_network:
+    cmd: python Neural_Network/learn_net.py
+    deps:
+    - path: Neural_Network/learn_net.py
+      hash: md5
+      md5: 73d011858dbb967dfc58670045c663a1
+      size: 3805
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: Neural_Network/metrics_learn.json
+      hash: md5
+      md5: 3d93f2e116182a67513dd7feb89718fe
+      size: 118
+    - path: Neural_Network/model_nn.pkl
+      hash: md5
+      md5: 020cfaa1403649cefc86cbd69faa158a
+      size: 228575
+  train_linear:
+    cmd: python Linear_regression/learn_lr.py
+    deps:
+    - path: Linear_regression/learn_lr.py
+      hash: md5
+      md5: 8759de495eb8c2d17f92dce499fd0b05
+      size: 3484
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: Linear_regression/metrics_learn.json
+      hash: md5
+      md5: 973c7e3f6820a35d218448d950357a19
+      size: 120
+    - path: Linear_regression/model_lr.pkl
+      hash: md5
+      md5: 0661d213abdc13413f5974b6a7517514
+      size: 1321
+  train_tree:
+    cmd: python Decision_Tree/learn_dt.py
+    deps:
+    - path: Decision_Tree/learn_dt.py
+      hash: md5
+      md5: 1b86ec0a694fbf5df7c5f253d30dd5b0
+      size: 4366
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: Decision_Tree/metrics_learn.json
+      hash: md5
+      md5: 44871a55d8aea8267ee48bf7fb9723cc
+      size: 122
+    - path: Decision_Tree/model_dt.pkl
+      hash: md5
+      md5: 4e0b9b4deed32a495fee2abdbba6135b
+      size: 50161
+  train_catboost:
+    cmd: python CatBoost/learn_cb.py
+    deps:
+    - path: CatBoost/learn_cb.py
+      hash: md5
+      md5: aa22eda2db1b92ed44d41df63698de36
+      size: 3039
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: CatBoost/metrics_learn.json
+      hash: md5
+      md5: 1e546900a4a3121aa632ab898cb58944
+      size: 121
+    - path: CatBoost/model_cb.cbm
+      hash: md5
+      md5: a9addc0ef4e950467e72b8e3c6d18e8a
+      size: 563652
+  train_xgboost:
+    cmd: python XGBoost/learn_xb.py
+    deps:
+    - path: XGBoost/learn_xb.py
+      hash: md5
+      md5: 73f5a74766d6155863ba87b9e3b5ebc6
+      size: 3191
+    - path: dataSET-learn.csv
+      hash: md5
+      md5: e7c6e4d5b7d7a83fe0465d02b9367cc7
+      size: 99123
+    outs:
+    - path: XGBoost/metrics_learn.json
+      hash: md5
+      md5: e2e9f5219f1a0b96b89e7260fb639f94
+      size: 122
+    - path: XGBoost/model_xgb.pkl
+      hash: md5
+      md5: 29a75cf61ddc5c9a451bf9625400b160
+      size: 244540

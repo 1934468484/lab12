@@ -1,0 +1,17 @@
+======================================================================
+Final Summary (Validation Set) / 最终总结（验证集）
+======================================================================
+
+1. Best model / 最佳模型: Linear Regression with R2 = 0.9435
+   This model explains 94.3% of the variance.
+   该模型能解释 94.3% 的成绩变化。
+
+2. Model ranking (by R2) / 模型排名（按 R2）:
+   1. Linear Regression: R2 = 0.9435
+   2. CatBoost: R2 = 0.9394
+   3. Neural Network: R2 = 0.9393
+   4. XGBoost: R2 = 0.9386
+   5. Decision Tree: R2 = 0.9117
+
+3. Recommendation / 推荐: Use Linear Regression as the final prediction model.
+   使用 Linear Regression 作为最终预测模型。

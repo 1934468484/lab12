@@ -1,0 +1,4 @@
+﻿Dataset,R²,MAE,RMSE
+Learn (Train),0.9709,1.8871,2.3884
+Valid (Validation),0.9386,2.5723,3.2575
+Test,0.9489,2.4786,3.2771
